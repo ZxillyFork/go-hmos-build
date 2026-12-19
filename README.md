@@ -7,7 +7,7 @@ Go 核心仓库只保留移植代码、测试和平台文档；GitHub Actions、
 
 **移植仍是实验性的。交叉编译成功不代表已在 OpenHarmony 或 HarmonyOS NEXT
 设备上运行。** 当前已完成和未完成的验证分别记录在 [VALIDATION.md](VALIDATION.md)。
-以下设备结果来自历史 Go 1.27.2 构建，不代表 Go 1.27.4 设备验证。
+以下设备结果来自历史 Go 1.27.2 构建，不代表 Go 1.27.5 设备验证。
 官方 x64 模拟器已实际运行 Go hello、runtime/GC/线程/timer、crypto/TLS、cgo
 与两种 dlopen 隔离测试；18 个标准库包的 130 个顶层用例通过，1 个显式 short-mode
 跳过。旧 HDC shell 流程仍因网络限制失败，同操作原生 C 对照也被拒绝。
@@ -15,24 +15,26 @@ Go 核心仓库只保留移植代码、测试和平台文档；GitHub Actions、
 release 应用、外网/DNS、真机与 ARM 仍未验证。见[应用进程实测记录](VALIDATION.md#normal-app-process-network-validation)。
 
 目标平台限制见核心仓库的
-[平台说明](https://github.com/ZxillyFork/go-hmos/blob/81bad8b625b9c845961010ea2af776a3cb426b4a/doc/openharmony.md)。
+[平台说明](https://github.com/ZxillyFork/go-hmos/blob/5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba/doc/openharmony.md)。
 
-## 当前版本：Go 1.27.4
+## 当前版本：Go 1.27.5
 
-源码固定到 [`81bad8b625b9c845961010ea2af776a3cb426b4a`](https://github.com/ZxillyFork/go-hmos/commit/81bad8b625b9c845961010ea2af776a3cb426b4a)，
-全部 16 个 OpenHarmony 移植提交已 rebase 到官方 Go 1.27.4。
-编译器身份为 `go1.27.4-hmos-devel`，保留独立 build ID。
+源码固定到 [`5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba`](https://github.com/ZxillyFork/go-hmos/commit/5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba)，
+全部 16 个 OpenHarmony 移植提交已 rebase 到官方 Go 1.27.5。
+编译器身份为 `go1.27.5-hmos-devel`，保留独立 build ID。
 新增上游证书链、cgo/链接器输入校验和 HTTP 修复，并保留已有 runtime、网络和 CA 修复。
 
 ```sh
-go install github.com/ZxillyFork/go-hmos-installer/go1.27.4-hmos@latest
-go1.27.4-hmos download
+go install github.com/ZxillyFork/go-hmos-installer/go1.27.5-hmos@latest
+go1.27.5-hmos download
 ```
 
 旧 `go1.27.2-hmos` 命令仍固定原有源码，两个版本使用独立目录。
-Linux/amd64 二进制预发布 `go1.27.4-hmos.1` 由发布工作流构建和验证，
+Linux/amd64 二进制预发布 `go1.27.5-hmos.1` 由发布工作流构建和验证，
 下载与官方 `actions/setup-go` 配置见 [Linux SDK 文档](docs/linux-sdk.md)。
 新版本验证记录见 [VALIDATION.md](VALIDATION.md)；下文历史设备结果不代表新版设备验证。
+
+归档 SHA-256 为 `7f07df4296af0783fa9b4be04c0da8239b5eabed4d4ca2bca7e74e4cb684af39`。
 
 ## GitHub Actions
 
@@ -55,14 +57,14 @@ Linux/amd64 二进制预发布 `go1.27.4-hmos.1` 由发布工作流构建和验�
 审查其代码；构建源代码本身会执行该提交中的程序。
 
 以上验证工作流仅请求 `contents: read`，checkout 不保留凭据，不创建令牌、不发布 release，
-也不修改核心仓库。Actions 固定到已核验的具体提交。工具链使用官方 Go 1.27.4
+也不修改核心仓库。Actions 固定到已核验的具体提交。工具链使用官方 Go 1.27.5
 bootstrap，关闭 setup-go 构建缓存；bootstrap、host test、每个 SDK 架构分别使用
 不同的 GOCACHE。host 检查同时验证 fork 的开发版 build ID，并回归测试与上游
 bootstrap 共用缓存的情况。
 
 ## 本地复现
 
-需要 Linux/amd64、Bash、Python 3、Git、官方 Go 1.27.4，以及本机 C 编译器。
+需要 Linux/amd64、Bash、Python 3、Git、官方 Go 1.27.5，以及本机 C 编译器。
 SDK 检查还需要 curl、GNU tar、unzip 和 sha256sum。脚本不负责安装软件或接受
 SDK 的点击确认条款；使用前请阅读 SDK 随附许可。
 

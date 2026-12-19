@@ -1,3 +1,28 @@
+# Go 1.27.5 validation — 2026-12-19
+
+Core: `5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba`; upstream:
+`f5502b774a978526436e7e00b1ddcdd37467d183` (`go1.27.5`).
+All 16 OpenHarmony commits were rebased. Range-diff preserves every port
+commit, with the downstream VERSION identity updated to `go1.27.5-hmos-devel`.
+
+Release [`go1.27.5-hmos.1`](https://github.com/ZxillyFork/go-hmos-build/releases/tag/go1.27.5-hmos.1)
+is published as an experimental prerelease. Build commit:
+`6a164b4272e60e1d8335246e49b2cfdb35fd2a64`.
+
+- [Release workflow 50513699555](https://github.com/ZxillyFork/go-hmos-build/actions/runs/50513699555):
+  both jobs passed, including host regressions, SDK packaging, official setup-go
+  loading, both target link checks, publication, re-download, checksum verification
+  and compilation with the published distribution.
+- Published archive: `go1.27.5-hmos-devel.linux-amd64.tar.gz` (101,686,313 bytes).
+  SHA-256: `7f07df4296af0783fa9b4be04c0da8239b5eabed4d4ca2bca7e74e4cb684af39`.
+- The matching installer command is `go1.27.5-hmos`, pinned to the same core SHA.
+  Its installer commit is `cced3e2d341c31fd5bae080d0649f23d3e9be19d`.
+
+No Go 1.27.5 device execution is claimed. The workflow covers host execution and
+cross-compilation/link checks only.
+
+---
+
 # Go 1.27.4 validation — 2026-11-12
 
 Core: `81bad8b625b9c845961010ea2af776a3cb426b4a`; upstream:
