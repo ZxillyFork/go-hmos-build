@@ -41,7 +41,7 @@ class SourcePinTest(unittest.TestCase):
     def test_manifest_repository_and_bootstrap(self):
         manifest = json.loads((ROOT / "source.json").read_text())
         self.assertEqual(manifest["repository"], "ZxillyFork/go-hmos")
-        self.assertEqual(manifest["bootstrap_version"], "1.27.4")
+        self.assertEqual(manifest["bootstrap_version"], "1.27.5")
 
 
 class HostEnvironmentTest(unittest.TestCase):
