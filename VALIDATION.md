@@ -15,8 +15,11 @@ is published as an experimental prerelease. Build commit:
   and compilation with the published distribution.
 - Published archive: `go1.27.5-hmos-devel.linux-amd64.tar.gz` (101,686,313 bytes).
   SHA-256: `7f07df4296af0783fa9b4be04c0da8239b5eabed4d4ca2bca7e74e4cb684af39`.
-- The matching installer command is `go1.27.5-hmos`, pinned to the same core SHA.
-  Its installer commit is `cced3e2d341c31fd5bae080d0649f23d3e9be19d`.
+- [Installer CI 50515353961](https://github.com/ZxillyFork/go-hmos-installer/actions/runs/50515353961)
+  passed on Linux, macOS and Windows, including the new candidate source install,
+  security regressions and host smoke tests. The matching installer command is
+  `go1.27.5-hmos`, pinned to the same core SHA. Its installer commit is
+  `cced3e2d341c31fd5bae080d0649f23d3e9be19d`.
 
 No Go 1.27.5 device execution is claimed. The workflow covers host execution and
 cross-compilation/link checks only.
