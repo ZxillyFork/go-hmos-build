@@ -18,7 +18,7 @@ class SDKMetadataTest(unittest.TestCase):
     def test_real_release_config(self):
         release, source = metadata.config()
         self.assertTrue(release['release_tag'].startswith('go1.27.5-hmos.'))
-        self.assertEqual(source['revision'], '5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba')
+        self.assertEqual(source['revision'], '843b1bf95be2feb536f5dd838117eda72fc22cf0')
 
     def test_moving_source_and_stock_version_rejected(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -48,8 +48,8 @@ class SDKMetadataTest(unittest.TestCase):
             result = metadata.manifest(root)
             self.assertEqual(result['sha256'], hashlib.sha256(b'offline fixture').hexdigest())
             self.assertFalse(result['native_sdk_included'])
-            self.assertEqual(result['source_commit'], '5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba')
-            self.assertIn('/releases/download/go1.27.5-hmos.1/', result['download_url'])
+            self.assertEqual(result['source_commit'], '843b1bf95be2feb536f5dd838117eda72fc22cf0')
+            self.assertIn('/releases/download/go1.27.5-hmos.2/', result['download_url'])
 
     def test_workflow_uses_real_setup_go_custom_input(self):
         workflow = (ROOT / '.github/workflows/linux-sdk.yml').read_text()

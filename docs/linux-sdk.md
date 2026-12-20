@@ -4,9 +4,9 @@
 `openharmony/arm64` 和 `openharmony/amd64`。它不是能在鸿蒙设备上运行的
 Go 主机安装包，也不包含 Huawei 商业 SDK、OpenHarmony native SDK、模拟器或凭据。
 
-当前版本化 prerelease：`go1.27.5-hmos.1`。编译器自身版本保持
+当前版本化 prerelease：`go1.27.5-hmos.2`。编译器自身版本保持
 `go1.27.5-hmos-devel`。核心固定到 `hmos-release-branch.go1.27` 的提交
-[`5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba`](https://github.com/ZxillyFork/go-hmos/commit/5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba)。
+[`843b1bf95be2feb536f5dd838117eda72fc22cf0`](https://github.com/ZxillyFork/go-hmos/commit/843b1bf95be2feb536f5dd838117eda72fc22cf0)。
 此版本将全部 16 个移植提交 rebase 到官方 Go 1.27.5，包含上游 1.27.5
 的安全和维护修复，并保留异步抢占信号 64 穿过 `syscall.Exec` 后终止新程序的问题，保留异步抢占。
 它继承 hmos.4 的 HDC shell UDP DNS 广播选项和 TCP 连接状态查询权限修复，
@@ -15,7 +15,7 @@ release 中的 `sdk-manifest.json`；发布工作流通过后提供下载。
 
 ## 发布文件
 
-[版本化 release](https://github.com/ZxillyFork/go-hmos-build/releases/tag/go1.27.5-hmos.1)
+[版本化 release](https://github.com/ZxillyFork/go-hmos-build/releases/tag/go1.27.5-hmos.2)
 包含：
 
 - `go1.27.5-hmos-devel.linux-amd64.tar.gz`：单一顶层 `go/`，包含 `bin/go`、
@@ -46,14 +46,14 @@ steps:
   - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
     with:
       go-version: '1.27.5-hmos-devel'
-      go-download-base-url: 'https://github.com/ZxillyFork/go-hmos-build/releases/download/go1.27.5-hmos.1'
+      go-download-base-url: 'https://github.com/ZxillyFork/go-hmos-build/releases/download/go1.27.5-hmos.2'
       token: ''
       cache: false
   - name: Verify fork identity
     shell: bash
     run: |
       test "$(go env GOVERSION)" = go1.27.5-hmos-devel
-      test "$(cat "$(go env GOROOT)/core-revision.txt")" = 5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba
+      test "$(cat "$(go env GOROOT)/core-revision.txt")" = 843b1bf95be2feb536f5dd838117eda72fc22cf0
       go tool dist list | grep -Fx openharmony/arm64
 ```
 
@@ -72,7 +72,7 @@ setup-go 没有 SHA-256 输入。需要锁定字节的消费端应在仓库中�
 选中工具链与已验证归档里的 `bin/go`、`pkg/tool/linux_amd64/compile` 等文件：
 
 ```sh
-base=https://github.com/ZxillyFork/go-hmos-build/releases/download/go1.27.5-hmos.1
+base=https://github.com/ZxillyFork/go-hmos-build/releases/download/go1.27.5-hmos.2
 archive=go1.27.5-hmos-devel.linux-amd64.tar.gz
 curl --proto '=https' --proto-redir '=https' --fail --location "$base/$archive" -o "$archive"
 # EXPECTED_SHA256 必须是审阅后固定在消费仓库的实际摘要。

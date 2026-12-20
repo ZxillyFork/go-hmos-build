@@ -15,11 +15,11 @@ Go 核心仓库只保留移植代码、测试和平台文档；GitHub Actions、
 release 应用、外网/DNS、真机与 ARM 仍未验证。见[应用进程实测记录](VALIDATION.md#normal-app-process-network-validation)。
 
 目标平台限制见核心仓库的
-[平台说明](https://github.com/ZxillyFork/go-hmos/blob/5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba/doc/openharmony.md)。
+[平台说明](https://github.com/ZxillyFork/go-hmos/blob/843b1bf95be2feb536f5dd838117eda72fc22cf0/doc/openharmony.md)。
 
 ## 当前版本：Go 1.27.5
 
-源码固定到 [`5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba`](https://github.com/ZxillyFork/go-hmos/commit/5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba)，
+源码固定到 [`843b1bf95be2feb536f5dd838117eda72fc22cf0`](https://github.com/ZxillyFork/go-hmos/commit/843b1bf95be2feb536f5dd838117eda72fc22cf0)，
 全部 16 个 OpenHarmony 移植提交已 rebase 到官方 Go 1.27.5。
 编译器身份为 `go1.27.5-hmos-devel`，保留独立 build ID。
 新增上游证书链、cgo/链接器输入校验和 HTTP 修复，并保留已有 runtime、网络和 CA 修复。
@@ -30,7 +30,7 @@ go1.27.5-hmos download
 ```
 
 旧 `go1.27.2-hmos` 命令仍固定原有源码，两个版本使用独立目录。
-Linux/amd64 二进制预发布 `go1.27.5-hmos.1` 由发布工作流构建和验证，
+Linux/amd64 二进制预发布 `go1.27.5-hmos.2` 由发布工作流构建和验证，
 下载与官方 `actions/setup-go` 配置见 [Linux SDK 文档](docs/linux-sdk.md)。
 新版本验证记录见 [VALIDATION.md](VALIDATION.md)；下文历史设备结果不代表新版设备验证。
 

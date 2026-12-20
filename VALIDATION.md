@@ -1,11 +1,11 @@
 # Go 1.27.5 validation — 2026-12-19
 
-Core: `5e65ea84d69ad5fc1ec073bb9b07512bad9fdfba`; upstream:
+Core: `843b1bf95be2feb536f5dd838117eda72fc22cf0`; upstream:
 `f5502b774a978526436e7e00b1ddcdd37467d183` (`go1.27.5`).
 All 16 OpenHarmony commits were rebased. Range-diff preserves every port
 commit, with the downstream VERSION identity updated to `go1.27.5-hmos-devel`.
 
-Release [`go1.27.5-hmos.1`](https://github.com/ZxillyFork/go-hmos-build/releases/tag/go1.27.5-hmos.1)
+Release [`go1.27.5-hmos.2`](https://github.com/ZxillyFork/go-hmos-build/releases/tag/go1.27.5-hmos.2)
 is published as an experimental prerelease. Build commit:
 `6a164b4272e60e1d8335246e49b2cfdb35fd2a64`.
 
